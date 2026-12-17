@@ -22,6 +22,7 @@ URLS = {
     "MrChromebox supported devices": "https://docs.mrchromebox.tech/docs/supported-devices.html",
     "MrChromebox getting started": "https://docs.mrchromebox.tech/docs/getting-started.html",
     "MrChromebox known issues": "https://docs.mrchromebox.tech/docs/known-issues.html",
+    "MrChromebox firmware types": "https://docs.mrchromebox.tech/docs/firmware/types.html",
     "Chrultrabook compatibility": "https://chrultrabook.github.io/docs/",
     "Rufus": "https://rufus.ie/",
     "Debian downloads": "https://www.debian.org/distrib/",
@@ -363,6 +364,7 @@ def usb_guide() -> None:
         "On a separate Windows PC, insert a USB drive with enough capacity for the image. The USB will be erased during image writing.",
         "Open Rufus from its official website. Select the correct USB device and the downloaded ISO under Boot selection.",
         "Do not guess the Partition scheme or Target system. Use the settings specified by the OS image's official documentation and the exact Chromebook firmware instructions.",
+        "Check the Chromebook boot path before choosing Rufus settings. RW_LEGACY and UEFI Full ROM are different firmware paths; they are not interchangeable. UEFI Full ROM replaces stock firmware and removes ChromeOS boot/recovery, while RW_LEGACY retains the stock path on supported boards.",
         "If Rufus asks for ISO mode or DD mode, follow the distribution's official USB-writing instructions. There is no single mode that is right for every ISO.",
         "Start the write only after checking that the selected device is the USB drive, not another storage device. Wait for Rufus to finish, then safely eject it.",
         "Before booting/installing, confirm the Chromebook has a supported boot method for its exact board. Do not follow generic firmware-flashing or write-protect instructions.",
@@ -387,6 +389,9 @@ def verification_notes() -> None:
         "Firmware availability is separate from operating-system driver support. A Chromebook may boot Linux while features such as audio, Wi-Fi, touchscreen, trackpad, camera or suspend still need checking.",
         "Read the live supported-device list and the Chrultrabook compatibility information for the exact board and variant. Re-check before any hardware or firmware work.",
         "Do not rely on a catalog match, video, forum post, or a similar-looking model as proof of support.",
+        "RW_LEGACY and UEFI Full ROM are different firmware choices. RW_LEGACY retains the stock ChromeOS firmware path and can allow dual-boot on supported boards; UEFI Full ROM replaces stock firmware and removes the ChromeOS boot/recovery path. The exact board determines which choices exist.",
+        "BOOT_STUB is deprecated in the current MrChromebox documentation. Treat old guides mentioning it as outdated.",
+        "This app explains the choices but does not provide firmware installation or write-protect procedures. Read the exact official documentation before making any changes.",
     ]
     for note in notes:
         wrap("• " + note, indent="  ")
