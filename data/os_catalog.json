@@ -1,0 +1,67 @@
+[
+  {
+    "name": "Lubuntu",
+    "desktop": "LXQt desktop",
+    "why": "A lightweight desktop candidate worth testing on lower-resource x86_64 hardware. Try a live session first where supported and verify the exact Chromebook hardware.",
+    "url": "https://lubuntu.me/downloads/",
+    "architectures": [
+      "x86_64"
+    ],
+    "suggested_min_ram_gb": 2,
+    "lightweight_rank": 1,
+    "balanced_rank": 1,
+    "everyday_rank": 3
+  },
+  {
+    "name": "Debian",
+    "desktop": "Choose a lightweight desktop such as Xfce or LXQt during setup",
+    "why": "Flexible distribution with multiple desktop choices. It can be configured for modest hardware, but the installer and Chromebook drivers still require board-specific checks.",
+    "url": "https://www.debian.org/distrib/",
+    "architectures": [
+      "x86_64"
+    ],
+    "suggested_min_ram_gb": 2,
+    "lightweight_rank": 2,
+    "balanced_rank": 2,
+    "everyday_rank": 2
+  },
+  {
+    "name": "Linux Mint Xfce",
+    "desktop": "Xfce Edition",
+    "why": "The Mint project describes Xfce as its lighter edition. A practical candidate to test on compatible x86_64 Chromebooks with enough memory and storage.",
+    "url": "https://linuxmint.com/download.php",
+    "architectures": [
+      "x86_64"
+    ],
+    "suggested_min_ram_gb": 4,
+    "lightweight_rank": 3,
+    "balanced_rank": 1,
+    "everyday_rank": 1
+  },
+  {
+    "name": "Fedora LXQt Spin",
+    "desktop": "LXQt desktop",
+    "why": "An official Fedora Spin with the lightweight LXQt desktop. Check the current release notes and Chromebook-specific hardware compatibility before installing.",
+    "url": "https://fedoraproject.org/spins/lxqt/download/",
+    "architectures": [
+      "x86_64"
+    ],
+    "suggested_min_ram_gb": 4,
+    "lightweight_rank": 4,
+    "balanced_rank": 3,
+    "everyday_rank": 2
+  },
+  {
+    "name": "Fedora Workstation",
+    "desktop": "GNOME desktop",
+    "why": "A full-featured desktop option to research for more capable compatible hardware. It is not the first lightweight choice for older low-memory Chromebooks.",
+    "url": "https://fedoraproject.org/workstation/download/",
+    "architectures": [
+      "x86_64"
+    ],
+    "suggested_min_ram_gb": 8,
+    "lightweight_rank": 5,
+    "balanced_rank": 4,
+    "everyday_rank": 4
+  }
+]
