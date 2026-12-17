@@ -10,6 +10,7 @@ if %errorlevel%==0 (
 if errorlevel 1 (
     echo.
     echo ChromeOS Freedom stopped because of an error.
-    pause
 )
+echo.
+pause
 endlocal
