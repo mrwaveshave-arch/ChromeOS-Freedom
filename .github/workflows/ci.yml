@@ -1,0 +1,43 @@
+name: Project checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile Python source
+        run: python -m py_compile chromeos_freedom.py
+
+      - name: Validate JSON catalogs
+        run: |
+          python -m json.tool data/devices.json > /dev/null
+          python -m json.tool data/os_catalog.json > /dev/null
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          devices = json.loads(Path("data/devices.json").read_text(encoding="utf-8"))
+          systems = json.loads(Path("data/os_catalog.json").read_text(encoding="utf-8"))
+
+          assert len(devices["devices"]) >= 30
+          assert len(systems) >= 3
+          assert all(item.get("manufacturer") and item.get("model") and item.get("board") for item in devices["devices"])
+          assert all(item.get("name") and item.get("url") and "x86_64" in item.get("architectures", []) for item in systems)
+          print(f"Validated {len(devices['devices'])} device entries and {len(systems)} OS entries.")
+          PY
+
+      - name: Smoke-test main menu exit
+        run: printf "0\n" | python chromeos_freedom.py
