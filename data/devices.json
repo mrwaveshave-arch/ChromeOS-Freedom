@@ -1,0 +1,312 @@
+{
+  "catalog_note": "Curated examples from the official MrChromebox supported-device table. This is not a complete list. Model names can cover multiple hardware variants; verify the actual Chromebook board/HWID on the device and re-check the live table.",
+  "reference_url": "https://docs.mrchromebox.tech/docs/supported-devices.html",
+  "reference_checked": "2026-12-17",
+  "devices": [
+    {
+      "manufacturer": "Acer",
+      "model": "Chromebook 11 (C720/C720P)",
+      "board": "PEPPY"
+    },
+    {
+      "manufacturer": "Acer",
+      "model": "Chromebook 11 (C740)",
+      "board": "AURON_PAINE / PAINE"
+    },
+    {
+      "manufacturer": "Acer",
+      "model": "Chromebook 15 (CB5-571 / C910)",
+      "board": "AURON_YUNA / YUNA"
+    },
+    {
+      "manufacturer": "Acer",
+      "model": "Chromebook 15 (CB3-531)",
+      "board": "BANJO"
+    },
+    {
+      "manufacturer": "Acer",
+      "model": "Chromebook 15 (CB3-532)",
+      "board": "BANON"
+    },
+    {
+      "manufacturer": "Acer",
+      "model": "Chromebook 14 (CB3-431)",
+      "board": "EDGAR"
+    },
+    {
+      "manufacturer": "Acer",
+      "model": "Chromebook 11 (CB3-111/131, C730 family)",
+      "board": "GNAWTY"
+    },
+    {
+      "manufacturer": "Acer",
+      "model": "Chromebook R11 (C738T / CB5-132T)",
+      "board": "CYAN"
+    },
+    {
+      "manufacturer": "Acer",
+      "model": "Chromebook 11 (C732)",
+      "board": "ASTRONAUT"
+    },
+    {
+      "manufacturer": "Acer",
+      "model": "Chromebook 15 (CB315-3H family)",
+      "board": "BLUE"
+    },
+    {
+      "manufacturer": "Acer",
+      "model": "Chromebook 514 (CB514-1H family)",
+      "board": "EPAULETTE"
+    },
+    {
+      "manufacturer": "Acer",
+      "model": "Chromebook 13 (CB713-1W)",
+      "board": "AKALI"
+    },
+    {
+      "manufacturer": "Acer",
+      "model": "Chromebook Spin 13 (CP713-1WN)",
+      "board": "AKALI360"
+    },
+    {
+      "manufacturer": "Acer",
+      "model": "Chromebook 715 (CB715)",
+      "board": "BARD"
+    },
+    {
+      "manufacturer": "Acer",
+      "model": "Chromebook 714 (CB714)",
+      "board": "EKKO"
+    },
+    {
+      "manufacturer": "Acer",
+      "model": "Chromebook 311 (CB311-9H family)",
+      "board": "BOBBA"
+    },
+    {
+      "manufacturer": "Acer",
+      "model": "Chromebook 314 (CB314-1H family)",
+      "board": "DROID"
+    },
+    {
+      "manufacturer": "Asus",
+      "model": "Chromebook C200",
+      "board": "SQUAWKS"
+    },
+    {
+      "manufacturer": "Asus",
+      "model": "Chromebook C300",
+      "board": "QUAWKS"
+    },
+    {
+      "manufacturer": "Asus",
+      "model": "Chromebook C202S / C202SA",
+      "board": "TERRA"
+    },
+    {
+      "manufacturer": "Asus",
+      "model": "Chromebook C302CA",
+      "board": "CAVE"
+    },
+    {
+      "manufacturer": "Asus",
+      "model": "Chromebook C425",
+      "board": "LEONA"
+    },
+    {
+      "manufacturer": "Asus",
+      "model": "Chromebook Flip C433 / C434",
+      "board": "SHYVANA"
+    },
+    {
+      "manufacturer": "Asus",
+      "model": "Chromebook Flip C214 / C234",
+      "board": "AMPTON"
+    },
+    {
+      "manufacturer": "Asus",
+      "model": "Chromebook Flip C204",
+      "board": "APEL"
+    },
+    {
+      "manufacturer": "Asus",
+      "model": "Chromebook CX1101CMA",
+      "board": "APELE"
+    },
+    {
+      "manufacturer": "Asus",
+      "model": "Chromebook C223NA",
+      "board": "BABYMEGA"
+    },
+    {
+      "manufacturer": "Dell",
+      "model": "Chromebook 11 (CB1C13)",
+      "board": "WOLF"
+    },
+    {
+      "manufacturer": "Dell",
+      "model": "Chromebook 11 (3120)",
+      "board": "CANDY"
+    },
+    {
+      "manufacturer": "Dell",
+      "model": "Chromebook 11 (3180 / 3189)",
+      "board": "KEFKA"
+    },
+    {
+      "manufacturer": "Dell",
+      "model": "Chromebook 13 (3380)",
+      "board": "ASUKA"
+    },
+    {
+      "manufacturer": "Dell",
+      "model": "Chromebook 11 (5190)",
+      "board": "NASHER"
+    },
+    {
+      "manufacturer": "Dell",
+      "model": "Chromebook 13 (7310)",
+      "board": "LULU"
+    },
+    {
+      "manufacturer": "Dell",
+      "model": "Chromebook 3100",
+      "board": "FLEEX"
+    },
+    {
+      "manufacturer": "Google",
+      "model": "Chromebook Pixel (2013)",
+      "board": "LINK"
+    },
+    {
+      "manufacturer": "Google",
+      "model": "Chromebook Pixel (2015)",
+      "board": "SAMUS"
+    },
+    {
+      "manufacturer": "Google",
+      "model": "Pixelbook (2017)",
+      "board": "EVE"
+    },
+    {
+      "manufacturer": "Google",
+      "model": "Pixelbook Go (2019)",
+      "board": "ATLAS"
+    },
+    {
+      "manufacturer": "HP",
+      "model": "Pavilion Chromebook 14",
+      "board": "BUTTERFLY"
+    },
+    {
+      "manufacturer": "HP",
+      "model": "Chromebook 14 (Haswell family)",
+      "board": "FALCO"
+    },
+    {
+      "manufacturer": "HP",
+      "model": "Chromebook 11 G3/G4 and Chromebook 14 G4",
+      "board": "KIP"
+    },
+    {
+      "manufacturer": "HP",
+      "model": "Chromebook 11 G5",
+      "board": "SETZER"
+    },
+    {
+      "manufacturer": "HP",
+      "model": "Chromebook 13 G1",
+      "board": "CHELL"
+    },
+    {
+      "manufacturer": "HP",
+      "model": "Chromebook 14 G5",
+      "board": "SNAPPY"
+    },
+    {
+      "manufacturer": "HP",
+      "model": "Chromebook 11 G8 EE",
+      "board": "VORTICON"
+    },
+    {
+      "manufacturer": "HP",
+      "model": "Chromebook 14 G6",
+      "board": "DORP"
+    },
+    {
+      "manufacturer": "HP",
+      "model": "Chromebook x360 14",
+      "board": "SONA"
+    },
+    {
+      "manufacturer": "Lenovo",
+      "model": "ThinkPad X131e Chromebook",
+      "board": "STOUT"
+    },
+    {
+      "manufacturer": "Lenovo",
+      "model": "N20 / N20P Chromebook",
+      "board": "CLAPPER"
+    },
+    {
+      "manufacturer": "Lenovo",
+      "model": "N22 / N23 / N42 Chromebook",
+      "board": "REKS"
+    },
+    {
+      "manufacturer": "Lenovo",
+      "model": "ThinkPad 11e / Yoga Chromebook (G3)",
+      "board": "ULTIMA"
+    },
+    {
+      "manufacturer": "Lenovo",
+      "model": "100e Chromebook",
+      "board": "ROBO"
+    },
+    {
+      "manufacturer": "Lenovo",
+      "model": "500e Chromebook",
+      "board": "ROBO360"
+    },
+    {
+      "manufacturer": "Samsung",
+      "model": "Chromebook Series 5 550",
+      "board": "LUMPY"
+    },
+    {
+      "manufacturer": "Samsung",
+      "model": "Chromebook 2 (XE500C12)",
+      "board": "WINKY"
+    },
+    {
+      "manufacturer": "Samsung",
+      "model": "Chromebook 3",
+      "board": "CELES"
+    },
+    {
+      "manufacturer": "Samsung",
+      "model": "Chromebook Pro",
+      "board": "CAROLINE"
+    },
+    {
+      "manufacturer": "Samsung",
+      "model": "Chromebook Plus V2",
+      "board": "NAUTILUS"
+    },
+    {
+      "manufacturer": "Toshiba",
+      "model": "Chromebook 13 (CB30)",
+      "board": "LEON"
+    },
+    {
+      "manufacturer": "Toshiba",
+      "model": "Chromebook 2 (2014)",
+      "board": "SWANKY"
+    },
+    {
+      "manufacturer": "Toshiba",
+      "model": "Chromebook 2 (2015)",
+      "board": "GANDOF"
+    }
+  ]
+}
