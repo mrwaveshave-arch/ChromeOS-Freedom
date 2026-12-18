@@ -1,67 +1,648 @@
 [
   {
-    "name": "Lubuntu",
-    "desktop": "LXQt desktop",
-    "why": "A lightweight desktop candidate worth testing on lower-resource x86_64 hardware. Try a live session first where supported and verify the exact Chromebook hardware.",
-    "url": "https://lubuntu.me/downloads/",
+    "name": "Windows 11 (x64)",
+    "category": "Windows",
+    "desktop": "Windows 11 Home / Pro multi-edition",
     "architectures": [
       "x86_64"
     ],
+    "recommend_for_wizard": true,
+    "priority": 1,
+    "suggested_min_ram_gb": 4,
+    "suggested_min_storage_gb": 64,
+    "status": "Conditional: only some Intel/AMD Chromebooks",
+    "why": "Microsoft requires a supported 64-bit processor, at least 4 GB RAM, 64 GB storage, UEFI Secure Boot capability, and TPM 2.0. Meeting the Windows minimums does not prove Chromebook compatibility.",
+    "chromebook_note": "Chrultrabook documents Windows support on some x86_64 Chromebook boards, but the exact board, firmware path, and drivers must be checked. Wi-Fi, audio, touchpad, and other devices may need model-specific work.",
+    "url": "https://www.microsoft.com/en-us/software-download/windows11",
+    "extra_url": "https://support.microsoft.com/en-us/windows/experience/compatibility/windows-11-system-requirements"
+  },
+  {
+    "name": "Windows 11 (ARM64)",
+    "category": "Windows",
+    "desktop": "Windows 11 for Arm-based devices",
+    "architectures": [
+      "arm64"
+    ],
+    "recommend_for_wizard": true,
+    "priority": 1,
+    "suggested_min_ram_gb": 4,
+    "suggested_min_storage_gb": 64,
+    "status": "Highly experimental on Chromebooks; no general Chromebook support",
+    "why": "Windows 11 for Arm is intended for compatible ARM64 PCs. Microsoft notes that device drivers must be built for Windows on Arm; x64 drivers cannot be substituted.",
+    "chromebook_note": "An ARM64 Chromebook is not automatically a Windows-on-Arm PC. Its boot firmware, Qualcomm/MediaTek/Rockchip platform, and every required ARM64 driver need specific support. MrChromebox firmware does not support ARM Chromebooks.",
+    "url": "https://www.microsoft.com/en-us/software-download/windows11arm64",
+    "extra_url": "https://support.microsoft.com/en-us/windows/experience/platform-variants/windows-arm-based-pcs-faq"
+  },
+  {
+    "name": "Windows 10 (x64, legacy)",
+    "category": "Windows",
+    "desktop": "Windows 10 version 22H2",
+    "architectures": [
+      "x86_64"
+    ],
+    "recommend_for_wizard": false,
+    "priority": 90,
+    "suggested_min_ram_gb": 4,
+    "suggested_min_storage_gb": 32,
+    "status": "Legacy: standard support ended October 14, 2025",
+    "why": "Windows 10 still runs, but standard security and feature updates ended. Eligible enrolled consumer devices may receive Extended Security Updates through October 12, 2027. It is not a good default for a new installation.",
+    "chromebook_note": "The same Chromebook firmware and driver limitations apply as other Windows versions. Use only for a specific compatibility reason and understand the support status.",
+    "url": "https://www.microsoft.com/en-us/windows/extended-security-updates",
+    "extra_url": "https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025"
+  },
+  {
+    "name": "Windows 10 (ARM64, legacy)",
+    "category": "Windows",
+    "desktop": "Older Windows on Arm release",
+    "architectures": [
+      "arm64"
+    ],
+    "recommend_for_wizard": false,
+    "priority": 91,
+    "status": "Legacy: not recommended for a new Chromebook project",
+    "why": "Older Windows-on-Arm builds have narrower driver and software support than current Windows 11 ARM64 systems.",
+    "chromebook_note": "No general Chromebook ARM driver package or supported boot path is provided. Do not assume that an ARM processor means this will work.",
+    "url": "https://learn.microsoft.com/en-us/lifecycle/",
+    "extra_url": "https://support.microsoft.com/en-us/windows/experience/platform-variants/windows-arm-based-pcs-faq"
+  },
+  {
+    "name": "ChromeOS Recovery (original OS)",
+    "category": "ChromeOS & ChromiumOS",
+    "desktop": "Device-specific ChromeOS recovery image",
+    "architectures": [
+      "x86_64",
+      "x86",
+      "arm64",
+      "armv7"
+    ],
+    "recommend_for_wizard": false,
+    "priority": 1,
+    "status": "Official recovery option for the exact Chromebook",
+    "why": "Google's Chromebook Recovery process reinstalls the operating system intended for that Chromebook. The recovery image is selected for the specific device, not as a universal PC ISO.",
+    "chromebook_note": "Use this when restoring the Chromebook's original operating system. Recovery erases local data, so back up files first.",
+    "url": "https://support.google.com/chromebook/answer/1080595"
+  },
+  {
+    "name": "ChromiumOS (board-specific build)",
+    "category": "ChromeOS & ChromiumOS",
+    "desktop": "Open-source ChromiumOS",
+    "architectures": [
+      "x86_64",
+      "x86",
+      "arm64",
+      "armv7"
+    ],
+    "recommend_for_wizard": false,
+    "priority": 20,
+    "status": "Advanced: requires a matching board build",
+    "why": "ChromiumOS can be built for generic x86_64, 32-bit ARM, 64-bit ARM, or a named device board. A generic architecture build is not the same as a Chromebook-specific image.",
+    "chromebook_note": "The official developer guide explains board-targeted builds and device drivers. This is a development project, not a simple universal download-and-install option.",
+    "url": "https://www.chromium.org/chromium-os/developer-library/guides/development/developer-guide/",
+    "extra_url": "https://www.chromium.org/chromium-os/developer-library/guides/chromiumos-board-porting-guide/"
+  },
+  {
+    "name": "ChromeOS Flex",
+    "category": "ChromeOS & ChromiumOS",
+    "desktop": "Google ChromeOS Flex",
+    "architectures": [
+      "x86_64"
+    ],
+    "recommend_for_wizard": false,
+    "priority": 80,
+    "suggested_min_storage_gb": 16,
+    "status": "Not officially supported on Chromebooks; Intel/AMD PCs only",
+    "why": "Google supports certified Windows, Mac, and Linux computer models. ChromeOS Flex does not support ARM architecture, and Google does not support installation on Chromebooks that have reached AUE.",
+    "chromebook_note": "Do not treat Flex as a replacement image for a Chromebook. Check Google's certified PC list and FAQ; Chromebook hardware may have firmware and compatibility problems.",
+    "url": "https://support.google.com/chromeosflex/answer/11542901",
+    "extra_url": "https://support.google.com/chromeosflex/answer/11543105"
+  },
+  {
+    "name": "FydeOS for PC",
+    "category": "ChromeOS & ChromiumOS",
+    "desktop": "ChromiumOS-based PC operating system",
+    "architectures": [
+      "x86_64"
+    ],
+    "recommend_for_wizard": true,
+    "priority": 5,
+    "suggested_min_ram_gb": 4,
+    "suggested_min_storage_gb": 32,
+    "status": "Conditional: some Chromebook models may work",
+    "why": "FydeOS publishes a PC image and explains that hardware compatibility varies by computer.",
+    "chromebook_note": "FydeOS says some Chromebooks can work, but a generic PC image does not guarantee audio, trackpad, touchscreen, or other device support. Follow its Chromebook compatibility notes and try a live boot where supported.",
+    "url": "https://fydeos.io/download/",
+    "extra_url": "https://fydeos.io/help/knowledge-base/installation-guides/troubleshooting/what-fydeos-not-supported/"
+  },
+  {
+    "name": "FydeOS for SBC (ARM)",
+    "category": "ChromeOS & ChromiumOS",
+    "desktop": "Device-targeted ARM build",
+    "architectures": [
+      "arm64"
+    ],
+    "recommend_for_wizard": true,
+    "priority": 6,
     "suggested_min_ram_gb": 2,
-    "lightweight_rank": 1,
-    "balanced_rank": 1,
-    "everyday_rank": 3
+    "status": "ARM images are board-specific",
+    "why": "FydeOS provides tailored ARM images for supported single-board computers and related devices. Images are designed for particular hardware, not every ARM64 computer.",
+    "chromebook_note": "Only consider it if FydeOS explicitly lists your exact board or device family. An ARM64 Chromebook is not automatically a supported single-board computer.",
+    "url": "https://fydeos.io/download/",
+    "extra_url": "https://fydeos.io/help/faq/about-fydeos/choose-your-fydeos-version/"
   },
   {
     "name": "Debian",
-    "desktop": "Choose a lightweight desktop such as Xfce or LXQt during setup",
-    "why": "Flexible distribution with multiple desktop choices. It can be configured for modest hardware, but the installer and Chromebook drivers still require board-specific checks.",
+    "category": "Linux",
+    "desktop": "Choose GNOME, KDE, Xfce, LXQt, or another desktop",
+    "architectures": [
+      "x86_64",
+      "arm64",
+      "armv7"
+    ],
+    "recommend_for_wizard": true,
+    "priority": 2,
+    "suggested_min_ram_gb": 2,
+    "status": "Good general Linux candidate; board support still varies",
+    "why": "Debian publishes several CPU architecture ports, including 64-bit PC, ARM64, and ARM hard-float. Installation media and boot requirements vary by architecture.",
+    "chromebook_note": "ARM Chromebook support depends on a board-specific kernel, device tree, boot chain, and drivers. Do not use a random ARM image just because the CPU is ARM.",
     "url": "https://www.debian.org/distrib/",
+    "extra_url": "https://www.debian.org/ports/"
+  },
+  {
+    "name": "Ubuntu Desktop",
+    "category": "Linux",
+    "desktop": "GNOME desktop",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "recommend_for_wizard": true,
+    "priority": 3,
+    "suggested_min_ram_gb": 6,
+    "suggested_min_storage_gb": 25,
+    "status": "Generic images exist for x86_64 and ARM64",
+    "why": "Ubuntu publishes desktop images for Intel/AMD 64-bit and ARM 64-bit systems. Its published desktop requirements currently list 6 GB memory and 25 GB storage as baseline recommendations.",
+    "chromebook_note": "The ARM64 desktop image expects a compatible ARM platform and boot environment. Chromebook-specific keyboard, audio, Wi-Fi, graphics, and suspend support must be checked separately.",
+    "url": "https://ubuntu.com/download/desktop",
+    "extra_url": "https://ubuntu.com/tutorials/install-ubuntu-desktop"
+  },
+  {
+    "name": "Lubuntu",
+    "category": "Linux",
+    "desktop": "LXQt desktop",
     "architectures": [
       "x86_64"
     ],
+    "recommend_for_wizard": true,
+    "priority": 1,
     "suggested_min_ram_gb": 2,
-    "lightweight_rank": 2,
-    "balanced_rank": 2,
-    "everyday_rank": 2
+    "status": "Lightweight x86_64 candidate",
+    "why": "An Ubuntu flavor using the lightweight LXQt desktop environment. Worth considering for lower-resource Intel/AMD Chromebooks after hardware compatibility checks.",
+    "chromebook_note": "The normal PC image is not an ARM Chromebook installer. Use only on a compatible x86_64 boot setup.",
+    "url": "https://lubuntu.me/downloads/"
+  },
+  {
+    "name": "Linux Mint Cinnamon",
+    "category": "Linux",
+    "desktop": "Cinnamon desktop",
+    "architectures": [
+      "x86_64"
+    ],
+    "recommend_for_wizard": true,
+    "priority": 7,
+    "suggested_min_ram_gb": 4,
+    "status": "x86_64 PC distribution",
+    "why": "A full-featured desktop Linux option for compatible Intel/AMD devices with enough RAM.",
+    "chromebook_note": "Linux Mint does not provide a generic ARM Chromebook edition. The exact Chromebook boot firmware and drivers remain the deciding factors.",
+    "url": "https://linuxmint.com/download.php"
   },
   {
     "name": "Linux Mint Xfce",
-    "desktop": "Xfce Edition",
-    "why": "The Mint project describes Xfce as its lighter edition. A practical candidate to test on compatible x86_64 Chromebooks with enough memory and storage.",
-    "url": "https://linuxmint.com/download.php",
+    "category": "Linux",
+    "desktop": "Xfce desktop",
     "architectures": [
       "x86_64"
     ],
+    "recommend_for_wizard": true,
+    "priority": 4,
     "suggested_min_ram_gb": 4,
-    "lightweight_rank": 3,
-    "balanced_rank": 1,
-    "everyday_rank": 1
-  },
-  {
-    "name": "Fedora LXQt Spin",
-    "desktop": "LXQt desktop",
-    "why": "An official Fedora Spin with the lightweight LXQt desktop. Check the current release notes and Chromebook-specific hardware compatibility before installing.",
-    "url": "https://fedoraproject.org/spins/lxqt/download/",
-    "architectures": [
-      "x86_64"
-    ],
-    "suggested_min_ram_gb": 4,
-    "lightweight_rank": 4,
-    "balanced_rank": 3,
-    "everyday_rank": 2
+    "status": "Lighter Linux Mint desktop edition",
+    "why": "The Xfce edition is the lighter desktop option in the Linux Mint lineup and is a reasonable x86_64 system to compare on supported hardware.",
+    "chromebook_note": "No generic ARM Chromebook image. Check Chromebook-specific support for the exact board.",
+    "url": "https://linuxmint.com/download.php"
   },
   {
     "name": "Fedora Workstation",
+    "category": "Linux",
     "desktop": "GNOME desktop",
-    "why": "A full-featured desktop option to research for more capable compatible hardware. It is not the first lightweight choice for older low-memory Chromebooks.",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "recommend_for_wizard": true,
+    "priority": 8,
+    "suggested_min_ram_gb": 4,
+    "status": "Official x86_64 and AArch64 paths",
+    "why": "Fedora supports x86_64 and 64-bit ARM. Its ARM installation documentation expects an ARMv8/AArch64 device with a suitable boot environment.",
+    "chromebook_note": "An AArch64 build is not a Chromebook-specific installer. Verify board-specific boot and drivers, especially on ARM Chromebooks.",
     "url": "https://fedoraproject.org/workstation/download/",
+    "extra_url": "https://fedoraproject.org/wiki/Architectures/ARM/Installation"
+  },
+  {
+    "name": "Fedora LXQt Spin",
+    "category": "Linux",
+    "desktop": "LXQt desktop",
     "architectures": [
       "x86_64"
     ],
-    "suggested_min_ram_gb": 8,
-    "lightweight_rank": 5,
-    "balanced_rank": 4,
-    "everyday_rank": 4
+    "recommend_for_wizard": true,
+    "priority": 5,
+    "suggested_min_ram_gb": 4,
+    "status": "Lightweight Fedora desktop option",
+    "why": "The Fedora Spin uses the LXQt desktop environment and provides an alternative to the standard GNOME workstation.",
+    "chromebook_note": "Use the correct x86_64 image and verify exact Chromebook driver support. This catalog entry is not a promise of ARM availability.",
+    "url": "https://fedoraproject.org/spins/lxqt/download/"
+  },
+  {
+    "name": "Arch Linux",
+    "category": "Linux",
+    "desktop": "Choose and configure your own desktop",
+    "architectures": [
+      "x86_64"
+    ],
+    "recommend_for_wizard": true,
+    "priority": 10,
+    "suggested_min_ram_gb": 2,
+    "status": "Advanced x86_64 distribution",
+    "why": "A flexible rolling-release Linux distribution for users comfortable with manual setup and maintenance.",
+    "chromebook_note": "Use the official x86_64 install instructions and verify the Chromebook boot path, Wi-Fi, audio, and suspend support first.",
+    "url": "https://archlinux.org/download/"
+  },
+  {
+    "name": "Arch Linux ARM",
+    "category": "Linux",
+    "desktop": "ARM port of Arch Linux",
+    "architectures": [
+      "arm64",
+      "armv7"
+    ],
+    "recommend_for_wizard": true,
+    "priority": 12,
+    "suggested_min_ram_gb": 2,
+    "status": "ARM hardware-specific; not a universal Chromebook ISO",
+    "why": "Arch Linux ARM targets ARMv7 and ARMv8/AArch64. Its images and root filesystems are provided for selected device families, and other hardware needs its own kernel and setup.",
+    "chromebook_note": "Do not flash a Raspberry Pi or other board image to a Chromebook. Check that the exact Chromebook board has a supported installation path.",
+    "url": "https://archlinuxarm.org/about/downloads",
+    "extra_url": "https://archlinuxarm.org/"
+  },
+  {
+    "name": "openSUSE Tumbleweed",
+    "category": "Linux",
+    "desktop": "Choose KDE Plasma, GNOME, Xfce, or another desktop",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "recommend_for_wizard": true,
+    "priority": 11,
+    "suggested_min_ram_gb": 4,
+    "status": "x86_64 and ARM64 images available",
+    "why": "A rolling-release Linux distribution with x86_64 and AArch64 images. The ARM path expects compatible UEFI hardware or a supported device-specific installation route.",
+    "chromebook_note": "A generic AArch64 ISO is not automatically bootable on an ARM Chromebook. Verify the exact board and drivers.",
+    "url": "https://get.opensuse.org/tumbleweed/",
+    "extra_url": "https://en.opensuse.org/Portal:Arm"
+  },
+  {
+    "name": "Kali Linux",
+    "category": "Linux",
+    "desktop": "Xfce desktop (default image)",
+    "architectures": [
+      "x86_64",
+      "arm64",
+      "armv7"
+    ],
+    "recommend_for_wizard": true,
+    "priority": 15,
+    "suggested_min_ram_gb": 2,
+    "status": "Security-focused Linux; ARM images are device-specific",
+    "why": "Kali publishes PC installer images and separate ARM images for selected devices. ARM builds are not one image that works on every ARM computer.",
+    "chromebook_note": "Use only a matching supported device image and boot route. It is a specialized security-testing distribution, not usually the best everyday Chromebook desktop.",
+    "url": "https://www.kali.org/get-kali/",
+    "extra_url": "https://www.kali.org/docs/arm/"
+  },
+  {
+    "name": "Pop!_OS",
+    "category": "Linux",
+    "desktop": "COSMIC desktop",
+    "architectures": [
+      "x86_64"
+    ],
+    "recommend_for_wizard": true,
+    "priority": 13,
+    "suggested_min_ram_gb": 4,
+    "status": "x86_64 PC distribution",
+    "why": "A desktop Linux distribution designed for conventional Intel/AMD PC hardware.",
+    "chromebook_note": "No generic ARM Chromebook installer. Check exact firmware and hardware driver compatibility before selecting it.",
+    "url": "https://pop.system76.com/"
+  },
+  {
+    "name": "Zorin OS",
+    "category": "Linux",
+    "desktop": "GNOME-based desktop",
+    "architectures": [
+      "x86_64"
+    ],
+    "recommend_for_wizard": true,
+    "priority": 14,
+    "suggested_min_ram_gb": 4,
+    "status": "x86_64 PC distribution",
+    "why": "A desktop-focused Linux distribution with familiar desktop layouts.",
+    "chromebook_note": "Use only an x86_64 image on a compatible Intel/AMD Chromebook. Drivers and boot support are still board-specific.",
+    "url": "https://zorin.com/os/download/"
+  },
+  {
+    "name": "elementary OS",
+    "category": "Linux",
+    "desktop": "Pantheon desktop",
+    "architectures": [
+      "x86_64"
+    ],
+    "recommend_for_wizard": true,
+    "priority": 16,
+    "suggested_min_ram_gb": 4,
+    "status": "x86_64 PC distribution",
+    "why": "A desktop Linux distribution focused on a cohesive user interface and app experience.",
+    "chromebook_note": "No generic ARM Chromebook image. Confirm the exact Chromebook's boot and driver support.",
+    "url": "https://elementary.io/"
+  },
+  {
+    "name": "Alpine Linux",
+    "category": "Linux",
+    "desktop": "Minimal base; desktop assembled separately",
+    "architectures": [
+      "x86_64",
+      "arm64",
+      "armv7"
+    ],
+    "recommend_for_wizard": true,
+    "priority": 18,
+    "suggested_min_ram_gb": 1,
+    "status": "Minimal distribution; advanced setup",
+    "why": "A small Linux distribution with x86_64 and ARM ports. It is commonly used for servers and containers but can be assembled into a desktop system.",
+    "chromebook_note": "ARM images still need a compatible kernel, bootloader, and drivers for the exact Chromebook board. It is not a beginner-friendly turnkey Chromebook image.",
+    "url": "https://alpinelinux.org/downloads/"
+  },
+  {
+    "name": "NixOS",
+    "category": "Linux",
+    "desktop": "Choose a desktop environment",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "recommend_for_wizard": true,
+    "priority": 19,
+    "suggested_min_ram_gb": 2,
+    "status": "Advanced Linux distribution",
+    "why": "A Linux distribution built around declarative system configuration. Official installation paths exist for x86_64 and AArch64.",
+    "chromebook_note": "ARM64 Chromebook use depends on board-specific boot support and drivers; installation may require custom configuration.",
+    "url": "https://nixos.org/download/"
+  },
+  {
+    "name": "Gentoo Linux",
+    "category": "Linux",
+    "desktop": "Build and configure your own system",
+    "architectures": [
+      "x86_64",
+      "arm64",
+      "armv7"
+    ],
+    "recommend_for_wizard": true,
+    "priority": 21,
+    "suggested_min_ram_gb": 2,
+    "status": "Expert-level, source-based distribution",
+    "why": "Gentoo supports multiple CPU architectures but requires considerable manual configuration and often compiling software.",
+    "chromebook_note": "The architecture port alone does not mean Chromebook boot or hardware support exists. A matching kernel and device configuration are necessary.",
+    "url": "https://www.gentoo.org/downloads/"
+  },
+  {
+    "name": "MX Linux",
+    "category": "Linux",
+    "desktop": "Xfce desktop",
+    "architectures": [
+      "x86_64"
+    ],
+    "recommend_for_wizard": true,
+    "priority": 6,
+    "suggested_min_ram_gb": 2,
+    "status": "x86_64 desktop distribution",
+    "why": "A desktop-oriented Debian-based distribution with an Xfce edition suited to modest PC hardware.",
+    "chromebook_note": "Use the x86_64 image only on a compatible Intel/AMD Chromebook and verify device support.",
+    "url": "https://mxlinux.org/download-links/"
+  },
+  {
+    "name": "antiX",
+    "category": "Linux",
+    "desktop": "Lightweight IceWM / desktop options",
+    "architectures": [
+      "x86_64",
+      "x86"
+    ],
+    "recommend_for_wizard": true,
+    "priority": 3,
+    "suggested_min_ram_gb": 1,
+    "status": "Lightweight Linux option for x86 systems",
+    "why": "A lightweight Debian-based distribution with 32-bit and 64-bit x86 images.",
+    "chromebook_note": "Only applies to x86-family devices; it is not an ARM Chromebook image. Older x86 Chromebook boot support varies.",
+    "url": "https://antixlinux.com/download/"
+  },
+  {
+    "name": "Void Linux",
+    "category": "Linux",
+    "desktop": "Choose and configure your own desktop",
+    "architectures": [
+      "x86_64"
+    ],
+    "recommend_for_wizard": true,
+    "priority": 20,
+    "suggested_min_ram_gb": 2,
+    "status": "Advanced x86_64 distribution",
+    "why": "An independent rolling-release Linux distribution with several init and desktop choices.",
+    "chromebook_note": "Use the matching architecture image and check board-specific Chromebook boot and drivers.",
+    "url": "https://voidlinux.org/download/"
+  },
+  {
+    "name": "Raspberry Pi OS",
+    "category": "Linux",
+    "desktop": "PIXEL desktop",
+    "architectures": [
+      "arm64",
+      "armv7"
+    ],
+    "recommend_for_wizard": false,
+    "priority": 50,
+    "status": "Raspberry Pi-specific images; not a Chromebook installer",
+    "why": "The official Raspberry Pi operating system provides 64-bit and 32-bit images for supported Raspberry Pi devices.",
+    "chromebook_note": "Do not use a Raspberry Pi image on a Chromebook. Its kernel, firmware, and device tree target Raspberry Pi boards.",
+    "url": "https://www.raspberrypi.com/software/operating-systems/"
+  },
+  {
+    "name": "FreeBSD",
+    "category": "BSD",
+    "desktop": "Base system; desktop installed separately",
+    "architectures": [
+      "x86_64",
+      "arm64",
+      "armv7"
+    ],
+    "recommend_for_wizard": true,
+    "priority": 25,
+    "suggested_min_ram_gb": 2,
+    "status": "Official release images for several architectures",
+    "why": "FreeBSD publishes amd64, AArch64, and ARMv7 release images, among others. Support tier differs by architecture and release.",
+    "chromebook_note": "Chromebook-specific Wi-Fi, audio, touchpad, graphics, and suspend support may be missing. Confirm hardware support and boot path before testing.",
+    "url": "https://www.freebsd.org/where/",
+    "extra_url": "https://www.freebsd.org/platforms/"
+  },
+  {
+    "name": "OpenBSD",
+    "category": "BSD",
+    "desktop": "Base system; desktop installed separately",
+    "architectures": [
+      "x86_64",
+      "arm64",
+      "armv7"
+    ],
+    "recommend_for_wizard": true,
+    "priority": 26,
+    "suggested_min_ram_gb": 2,
+    "status": "Officially supported amd64 and ARM platforms",
+    "why": "OpenBSD lists amd64, arm64, and armv7 among its supported platforms. The supported ARM machines are platform-specific.",
+    "chromebook_note": "A supported CPU architecture is not proof of Chromebook device support. Check the exact chipset and peripherals.",
+    "url": "https://www.openbsd.org/plat.html"
+  },
+  {
+    "name": "NetBSD",
+    "category": "BSD",
+    "desktop": "Base system; desktop installed separately",
+    "architectures": [
+      "x86_64",
+      "arm64",
+      "armv7"
+    ],
+    "recommend_for_wizard": true,
+    "priority": 27,
+    "suggested_min_ram_gb": 1,
+    "status": "Broad architecture support; ARM platform support is device-specific",
+    "why": "NetBSD supports amd64 and several ARM ports, including AArch64. Individual ARM ports target particular machine families and boards.",
+    "chromebook_note": "Do not assume a generic ARM port supports a Chromebook SoC. Check the NetBSD hardware list for the exact device.",
+    "url": "https://www.netbsd.org/ports/",
+    "extra_url": "https://wiki.netbsd.org/ports/aarch64/"
+  },
+  {
+    "name": "FydeOS Android subsystem",
+    "category": "Android-based",
+    "desktop": "Android app environment within FydeOS",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "recommend_for_wizard": false,
+    "priority": 60,
+    "status": "Part of FydeOS editions; not a separate general-purpose Chromebook ISO",
+    "why": "Some FydeOS editions provide Android application support as part of the OS experience.",
+    "chromebook_note": "This is an app environment, not a standalone Android OS image. Check the specific FydeOS edition and Chromebook compatibility.",
+    "url": "https://fydeos.io/download/",
+    "extra_url": "https://fydeos.io/help/knowledge-base/installation-guides/troubleshooting/what-fydeos-not-supported/"
+  },
+  {
+    "name": "Android-x86",
+    "category": "Android-based",
+    "desktop": "Android on x86 PCs",
+    "architectures": [
+      "x86_64"
+    ],
+    "recommend_for_wizard": false,
+    "priority": 80,
+    "status": "Legacy project image; latest listed release is old",
+    "why": "The project brought Android to x86 PCs. The commonly listed Android 9.0-r2 release dates to March 2022, so it should be treated as an old experiment rather than a current secure desktop recommendation.",
+    "chromebook_note": "No current Chromebook support guarantee. Do not assume the old image supports modern Chromebook hardware.",
+    "url": "https://www.android-x86.org/",
+    "extra_url": "https://sourceforge.net/projects/android-x86/files/"
+  },
+  {
+    "name": "Bliss OS",
+    "category": "Android-based",
+    "desktop": "Android-based PC operating system",
+    "architectures": [
+      "x86_64"
+    ],
+    "recommend_for_wizard": false,
+    "priority": 81,
+    "status": "Public image releases paused as of August 2026",
+    "why": "Bliss OS is an Android-based PC project. Its status page says public images are paused while the next development tree is prepared.",
+    "chromebook_note": "Do not treat older downloadable images as current supported releases. Re-check the project's status before considering it.",
+    "url": "https://blissos.org/status.html",
+    "extra_url": "https://blissos.github.io/Documentation/"
+  },
+  {
+    "name": "Haiku",
+    "category": "Other systems",
+    "desktop": "Haiku desktop",
+    "architectures": [
+      "x86_64",
+      "x86"
+    ],
+    "recommend_for_wizard": false,
+    "priority": 85,
+    "suggested_min_ram_gb": 2,
+    "status": "x86 is the supported target; ARM builds are unsupported experiments",
+    "why": "Haiku provides x86 and x86_64 builds. Its download documentation explicitly labels ARM/ARM64 builds unsupported and experimental.",
+    "chromebook_note": "Not designed specifically for Chromebooks. Expect significant hardware compatibility limitations, especially on newer devices.",
+    "url": "https://www.haiku-os.org/get-haiku/",
+    "extra_url": "https://download.haiku-os.org/"
+  },
+  {
+    "name": "ReactOS",
+    "category": "Other systems",
+    "desktop": "Windows-compatible open-source OS",
+    "architectures": [
+      "x86"
+    ],
+    "recommend_for_wizard": false,
+    "priority": 90,
+    "status": "Alpha / experimental 32-bit x86 system",
+    "why": "ReactOS is an experimental project aiming for Windows application and driver compatibility. It is not a finished general-purpose replacement for Windows.",
+    "chromebook_note": "Not a practical Chromebook recommendation; modern firmware and device support are not guaranteed.",
+    "url": "https://reactos.org/download/"
+  },
+  {
+    "name": "FreeDOS",
+    "category": "Other systems",
+    "desktop": "DOS command-line environment",
+    "architectures": [
+      "x86"
+    ],
+    "recommend_for_wizard": false,
+    "priority": 95,
+    "status": "Legacy DOS environment; not a modern desktop OS",
+    "why": "FreeDOS is useful for older DOS software and retro-computing tasks, not as a modern browser-and-app desktop replacement.",
+    "chromebook_note": "Chromebook boot compatibility is not guaranteed and it does not provide a modern Chromebook driver environment.",
+    "url": "https://www.freedos.org/download/"
+  },
+  {
+    "name": "macOS (informational only)",
+    "category": "Other systems",
+    "desktop": "Apple desktop operating system",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "recommend_for_wizard": false,
+    "priority": 99,
+    "status": "Not a supported Chromebook OS option",
+    "why": "Chromebooks are not Macs. The Chrultrabook documentation describes major hardware restrictions and limited support for this route.",
+    "chromebook_note": "Do not treat this as a recommended or generally supported Chromebook installation. The project documentation says ARM, Celeron, and Pentium devices are not supported for its macOS path.",
+    "url": "https://docs.chrultrabook.com/docs/installing/",
+    "extra_url": "https://chrultrabook.github.io/docs/"
   }
 ]
