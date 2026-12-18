@@ -44,7 +44,7 @@ def load_json(filename: str) -> Any:
         raise SystemExit(1)
 
 
-DEVICES = load_json("devices.json")
+DEVICES = load_json("devices.json")["devices"]
 OS_OPTIONS = load_json("os_catalog.json")
 
 
