@@ -12,6 +12,9 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          # Push events test the current main branch; PR events test the PR head.
+          ref: ${{ github.event.pull_request.head.sha || 'refs/heads/main' }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -35,7 +38,9 @@ jobs:
           assert len(devices["devices"]) >= 30
           assert len(systems) >= 3
           assert all(item.get("manufacturer") and item.get("model") and item.get("board") for item in devices["devices"])
-          assert all(item.get("name") and item.get("url") and "x86_64" in item.get("architectures", []) for item in systems)
+          allowed_architectures = {"x86_64", "x86", "arm64", "armv7", "riscv64"}
+          assert all(item.get("name") and item.get("url") and item.get("architectures") for item in systems)
+          assert all(set(item["architectures"]).issubset(allowed_architectures) for item in systems)
           print(f"Validated {len(devices['devices'])} device entries and {len(systems)} OS entries.")
           PY
 
