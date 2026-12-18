@@ -39,5 +39,8 @@ jobs:
           print(f"Validated {len(devices['devices'])} device entries and {len(systems)} OS entries.")
           PY
 
+      - name: Run OS catalog regression tests
+        run: python -m unittest discover -s tests -v
+
       - name: Smoke-test main menu exit
         run: printf "0\n" | python chromeos_freedom.py
