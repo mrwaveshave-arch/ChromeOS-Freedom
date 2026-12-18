@@ -204,7 +204,7 @@ def browse_catalog() -> None:
 def ask_hardware() -> dict[str, Any]:
     ram = choose_value("How much RAM is installed?", [
         ("2 GB", 2), ("4 GB", 4), ("8 GB", 8), ("16 GB", 16),
-        ("32 GB", 32), ("Other / exact amount unknown", "other"),
+        ("32 GB", 32), ("64 GB", 64), ("Other / exact amount unknown", "other"),
         ("I don't know / skip", None),
     ])
     if ram == "other":
@@ -226,12 +226,16 @@ def ask_hardware() -> dict[str, Any]:
         ("MediaTek", "MediaTek"),
         ("Qualcomm / Snapdragon", "Qualcomm"),
         ("Rockchip", "Rockchip"),
+        ("Other ARM processor", "Other ARM"),
         ("Other / not sure", None),
         ("I don't know / skip", None),
     ])
     architecture = choose_value("What CPU architecture does it use?", [
         ("Intel/AMD 64-bit (x86_64)", "x86_64"),
-        ("ARM / ARM64", "arm"),
+        ("Older Intel/AMD 32-bit (x86)", "x86"),
+        ("ARM 64-bit (ARM64 / AArch64)", "arm64"),
+        ("ARM 32-bit (ARMv7)", "armv7"),
+        ("RISC-V 64-bit", "riscv64"),
         ("Other / unsure", None),
         ("I don't know / skip", None),
     ])
@@ -262,25 +266,48 @@ def ask_hardware() -> dict[str, Any]:
 
 
 def recommend_os(hardware: dict[str, Any]) -> list[dict[str, Any]]:
-    architecture = hardware["architecture"]
-    ram = hardware["ram_gb"]
-    if architecture != "x86_64":
+    """Return catalog entries matching architecture; this is not a device support verdict."""
+    architecture = hardware.get("architecture")
+    if architecture is None:
         return []
 
     candidates = []
     for option in OS_OPTIONS:
-        if "x86_64" not in option.get("architectures", []):
+        if not option.get("recommend_for_wizard", True):
             continue
-        min_ram = option.get("suggested_min_ram_gb", 0)
-        if ram is None or ram >= min_ram:
-            candidates.append(option)
-    if ram is not None and ram <= 4:
-        candidates.sort(key=lambda item: (item.get("lightweight_rank", 99), item["name"]))
-    elif ram is not None and ram >= 8:
-        candidates.sort(key=lambda item: (item.get("everyday_rank", 99), item["name"]))
-    else:
-        candidates.sort(key=lambda item: (item.get("balanced_rank", 99), item["name"]))
+        if architecture not in option.get("architectures", []):
+            continue
+        candidates.append(option)
+
+    ram = hardware.get("ram_gb")
+    candidates.sort(key=lambda item: (
+        item.get("priority", 99),
+        item.get("name", "").casefold()
+    ))
     return candidates
+
+
+def describe_os(item: dict[str, Any], hardware: dict[str, Any] | None = None) -> None:
+    print(f"\n    - {item['name']} [{item.get('category', 'Other')}]")
+    print(f"      Status: {item.get('status', 'Research required')}")
+    print(f"      CPU targets: {', '.join(item.get('architectures', []))}")
+    wrap(item.get("why", "See the official project documentation."), indent="        ")
+    if item.get("chromebook_note"):
+        wrap("Chromebook note: " + item["chromebook_note"], indent="        ")
+    if hardware:
+        ram = hardware.get("ram_gb")
+        storage = hardware.get("storage_gb")
+        minimum_ram = item.get("suggested_min_ram_gb")
+        minimum_storage = item.get("suggested_min_storage_gb")
+        if ram is not None and minimum_ram and ram < minimum_ram:
+            print(f"      Hardware note: entered RAM is below the project's suggested {minimum_ram} GB.")
+        if storage is not None and minimum_storage and storage < minimum_storage:
+            print(f"      Hardware note: entered storage is below the suggested {minimum_storage} GB.")
+    url = item.get("url")
+    if url:
+        print(f"      Official project page: {url}")
+    if item.get("extra_url"):
+        print(f"      Compatibility / lifecycle notes: {item['extra_url']}")
 
 
 def run_wizard() -> None:
@@ -292,23 +319,14 @@ def run_wizard() -> None:
     hardware = ask_hardware()
     if hardware["architecture"] is None:
         header("Architecture not confirmed")
-        print("\n  I cannot safely choose a generic installer image yet.")
-        print("  Chromebook ARM models need device-specific OS images and instructions.")
-        print("  Intel/AMD x86_64 models and ARM models are not interchangeable.")
-        print("\n  Check the exact CPU/board using the official device documentation.")
-        pause()
-        return
-    if hardware["architecture"] == "arm":
-        header("ARM Chromebook")
-        print("\n  Do not use the x86_64 ISO suggestions in this app on an ARM Chromebook.")
-        print("  MrChromebox firmware supports Intel/AMD x86_64 devices, not ARM devices.")
-        print("  That does NOT mean no ARM Linux option exists; it means support is")
-        print("  specific to the exact Chromebook board and must be researched separately.")
-        print(f"\n  Reference: {URLS['MrChromebox known issues']}")
+        print("\n  The OS image must match the Chromebook's CPU architecture.")
+        print("  Use the ChromeOS system information or the exact board documentation")
+        print("  to identify it, then run the questionnaire again.")
+        print("\n  I will not guess whether your Chromebook is x86, ARM64, or ARM32.")
         pause()
         return
 
-    header("Your research summary")
+    header("Your OS research results")
     print(f"\n  Device:       {(brand or 'Unknown')} {(model_name or 'model unknown')}")
     print(f"  RAM:          {hardware['ram_gb'] if hardware['ram_gb'] is not None else 'Unknown'} GB")
     print(f"  Processor:    {hardware['cpu'] or 'Unknown'}")
@@ -320,38 +338,70 @@ def run_wizard() -> None:
         print(f"\n  Catalog board reference: {model_record.get('board', 'Not listed')}")
         print("  Treat this only as a lead. Match the actual board/HWID on your device.")
 
-    print("\n  General x86_64 Linux candidates to research:")
     candidates = recommend_os(hardware)
-    if not candidates:
-        print("    No candidate matched the available RAM information.")
+    print(f"\n  {len(candidates)} catalog entries have images or ports for {hardware['architecture']}:")
+    print("  These are architecture matches, NOT promises that they boot or have drivers")
+    print("  for your Chromebook. Read each Chromebook note before choosing anything.")
     for item in candidates:
-        print(f"\n    - {item['name']} ({item['desktop']})")
-        wrap(item["why"])
-        print(f"      Official download: {item['url']}")
+        describe_os(item, hardware)
+
+    if not candidates:
+        print("\n  No current catalog entries match this architecture yet.")
+        print("  Do not try an image for a different CPU architecture.")
 
     if hardware["storage_gb"] is not None and hardware["storage_gb"] <= 32:
-        print("\n  Storage caution: 32 GB or less can be restrictive. Check the")
-        print("  distribution's current disk-space guidance and leave room for updates.")
-    print("\n  IMPORTANT: These are general Linux candidates, not a compatibility verdict.")
-    print("  Verify Wi-Fi, audio, trackpad, touchscreen, sleep, graphics and boot support")
-    print("  for the exact board on the Chrultrabook compatibility pages.")
-    print("  Firmware availability does not guarantee all device features will work.")
-    print("\n  Do not erase ChromeOS or change firmware until you have checked the")
-    print("  exact board, backed up important data, and read the official instructions.")
-    print(f"\n  Firmware list: {URLS['MrChromebox supported devices']}")
-    print(f"  OS compatibility: {URLS['Chrultrabook compatibility']}")
+        print("\n  Storage caution: 32 GB or less can be restrictive for many full desktop systems.")
+    print("\n  CRITICAL Chromebook checks:")
+    print("  - Verify the exact board/HWID, not just the retail model name.")
+    print("  - Firmware support and OS driver support are separate questions.")
+    print("  - For Intel/AMD x86_64 devices, check the MrChromebox supported-device list.")
+    print("  - ARM Chromebooks are not supported by MrChromebox firmware; ARM images")
+    print("    still need a boot method, kernel, and drivers for the exact board.")
+    print("  - Back up files before installation. A full install can erase local data.")
+    print(f"\n  Firmware reference: {URLS['MrChromebox supported devices']}")
+    print(f"  Device compatibility: {URLS['Chrultrabook compatibility']}")
     pause()
 
 
 def show_os_library() -> None:
-    header("Operating system library")
-    for item in OS_OPTIONS:
-        print(f"\n  {item['name']} — {item['desktop']}")
-        wrap(item["why"])
-        print(f"    Official download: {item['url']}")
-        print(f"    Architecture: {', '.join(item.get('architectures', []))}")
-    print("\n  These are project suggestions to research, not guarantees of Chromebook support.")
-    pause()
+    categories = sorted({item.get("category", "Other") for item in OS_OPTIONS})
+    category = paged_select(
+        "Operating system library: choose category",
+        ["All systems"] + categories,
+        str,
+        searchable=False,
+    )
+    if category is None:
+        return
+    entries = OS_OPTIONS if category == "All systems" else [
+        item for item in OS_OPTIONS if item.get("category", "Other") == category
+    ]
+    while True:
+        selected = paged_select(
+            f"Operating system library: {category}",
+            entries,
+            lambda item: item["name"],
+        )
+        if selected is None:
+            return
+        header("Operating system details")
+        print(f"\n  {selected['name']}")
+        print(f"  Category: {selected.get('category', 'Other')}")
+        print(f"  Architectures: {', '.join(selected.get('architectures', []))}")
+        print(f"  Status: {selected.get('status', 'Research required')}")
+        print(f"  Desktop / edition: {selected.get('desktop', 'Varies')}")
+        wrap(selected.get("why", ""), indent="  ")
+        if selected.get("chromebook_note"):
+            wrap("Chromebook note: " + selected["chromebook_note"], indent="  ")
+        if selected.get("suggested_min_ram_gb"):
+            print(f"\n  Suggested RAM: {selected['suggested_min_ram_gb']} GB or more")
+        if selected.get("suggested_min_storage_gb"):
+            print(f"  Suggested free storage: {selected['suggested_min_storage_gb']} GB or more")
+        if selected.get("url"):
+            print(f"\n  Official project page: {selected['url']}")
+        if selected.get("extra_url"):
+            print(f"  Additional documentation: {selected['extra_url']}")
+        pause()
 
 
 def usb_guide() -> None:
@@ -416,7 +466,7 @@ def main() -> None:
         header("Main menu")
         print("\n  [1] Guided Chromebook questionnaire + OS suggestions")
         print("  [2] Browse manufacturer and model catalog")
-        print("  [3] Browse operating systems")
+        print("  [3] Browse operating systems by category and architecture")
         print("  [4] USB installer preparation guide")
         print("  [5] How board/HWID compatibility works")
         print("  [6] Official documentation links")
